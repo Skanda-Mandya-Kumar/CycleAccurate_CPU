@@ -1,20 +1,18 @@
 # CycleAccurate_CPU
 
-CPU timing simulator. This is an educational baseline implementation in Python, not a hardware-validated simulator.
+Educational Python architecture reference model.
 
-## Architecture
+## Architecture and algorithm
 
-Independent instruction latencies enter a width-limited issue stage; completion timestamps feed in-order retirement. IPC is retired instructions divided by elapsed cycles.
+Instruction latencies → width-limited issue → completion timestamps → in-order retirement
 
-```mermaid
-flowchart LR
- A[Workload or request] --> B[Architecture model]
- B --> C[State or timing result]
+```text
+Instruction latencies → width-limited issue → completion timestamps → in-order retirement
 ```
 
-## Quick start
+## Run locally
 
-Requires Python 3.10+; no third-party dependencies.
+Python 3.10 or newer; standard library only.
 
 ```bash
 git clone https://github.com/Skanda-Mandya-Kumar/CycleAccurate_CPU.git
@@ -23,21 +21,14 @@ python demo.py
 python -m unittest discover -v
 ```
 
-## Example
+## Files and configuration
 
-```python
-from model import simulate
-print(simulate([1,3,1,2,1],2))
-```
+- model.py: simulation API; parameters are passed through constructors or functions.
+- demo.py: example workload; modify its arguments to explore the model.
+- test_model.py: deterministic reference test.
+- docs/architecture.md: planned broader design.
+- .github/workflows/tests.yml: CI test configuration.
 
-## Repository layout
+## Scope and limitations
 
-- `model.py`: reference model and public API.
-- `demo.py`: executable example; edit inputs to explore behavior.
-- `test_model.py`: deterministic reference test.
-- `docs/architecture.md`: broader planned architecture and metrics.
-- `.github/workflows/tests.yml`: automated unit-test workflow.
-
-## Limitations and future work
-
-No register dependencies, finite ROB, branch recovery or ISA execution. No benchmark or hardware validation is claimed. The architecture document describes the broader intended scope, not implemented features.
+IPC = retired / cycles. Independent instructions only; no ROB or ISA execution. No benchmarking or hardware validation is claimed. Broader architecture features are planned, not implemented.
