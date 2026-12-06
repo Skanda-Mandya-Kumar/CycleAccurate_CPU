@@ -2,6 +2,18 @@
 
 Independent educational implementations in Python and C++17.
 
+## Motivation
+
+I wanted to understand why executing the same number of instructions does not necessarily take the same number of cycles.
+
+## Problem Statement
+
+Issue width, operation latency and retirement bandwidth constrain throughput.
+
+## Project Objectives
+
+Explore timing and IPC in a simplified independent-instruction model.
+
 ## Architecture
 
 ```text
